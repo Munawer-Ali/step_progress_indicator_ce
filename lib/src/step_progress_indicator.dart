@@ -229,6 +229,48 @@ class StepProgressIndicator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // In a right-to-left app a horizontal Row is mirrored, but the rounded
+    // edges were still computed for left-to-right. Lay the steps out
+    // left-to-right and flip the progress direction instead, so progress
+    // still starts on the right and the edges are on the correct side.
+    if (direction == Axis.horizontal &&
+        Directionality.maybeOf(context) == TextDirection.rtl) {
+      return Directionality(
+        textDirection: TextDirection.ltr,
+        child: _flippedForRtl(),
+      );
+    }
+    return _buildIndicator(context);
+  }
+
+  StepProgressIndicator _flippedForRtl() => StepProgressIndicator(
+      totalSteps: totalSteps,
+      customStep: customStep,
+      onTap: onTap,
+      customColor: customColor,
+      customSize: customSize,
+      selectedSize: selectedSize,
+      unselectedSize: unselectedSize,
+      roundedEdges: roundedEdges,
+      gradientColor: gradientColor,
+      selectedGradientColor: selectedGradientColor,
+      unselectedGradientColor: unselectedGradientColor,
+      blendMode: blendMode,
+      direction: direction,
+      progressDirection: progressDirection == TextDirection.ltr ? TextDirection.rtl : TextDirection.ltr,
+      size: size,
+      currentStep: currentStep,
+      selectedColor: selectedColor,
+      unselectedColor: unselectedColor,
+      padding: padding,
+      fallbackLength: fallbackLength,
+      mainAxisAlignment: mainAxisAlignment,
+      crossAxisAlignment: crossAxisAlignment,
+      stepMainAxisAlignment: stepMainAxisAlignment,
+      stepCrossAxisAlignment: stepCrossAxisAlignment,
+      );
+
+  Widget _buildIndicator(BuildContext context) {
     return LayoutBuilder(
       builder: (ctx, constraits) => SizedBox(
         width: _sizeOrMaxLength(
@@ -511,8 +553,10 @@ class StepProgressIndicator extends StatelessWidget {
         customStep:
             customStep != null ? customStep!(step, stepColor, stepSize) : null,
         onTap: onTap != null ? onTap!(step) : null,
-        isFirstStep: step == 0,
-        isLastStep: step == totalSteps - 1,
+        // First/last on screen: steps are added from the end when the
+        // progress direction is right-to-left.
+        isFirstStep: isLtr ? step == 0 : step == totalSteps - 1,
+        isLastStep: isLtr ? step == totalSteps - 1 : step == 0,
         roundedEdges: roundedEdges,
         isOnlyOneStep: _isOnlyOneStep,
         mainAxisAlignment: stepMainAxisAlignment,
