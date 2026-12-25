@@ -1,3 +1,11 @@
+## 1.1.0
+
+First release as `step_progress_indicator_ce`, a maintained fork of `step_progress_indicator` 1.0.2.
+
+- RTL support: in right-to-left apps horizontal indicators start on the right with correct rounded edges.
+- Fixed rounded edges on the wrong steps with `progressDirection: TextDirection.rtl`.
+- Requires Dart 3.4 / Flutter 3.22.
+
 ## [1.0.2] - 2 January 2022
 - Fixed issue with `blendMode` and `roundedEdges` ([#32](https://github.com/SandroMaglione/step-progress-indicator/issues/32))
 

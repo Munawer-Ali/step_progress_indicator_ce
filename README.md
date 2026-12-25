@@ -1,24 +1,15 @@
-# Step Progress Indicator
+# step_progress_indicator_ce
 
-<p>
-  <a href="https://github.com/SandroMaglione/step-progress-indicator">
-    <img src="https://img.shields.io/github/stars/SandroMaglione/step-progress-indicator?logo=github" />
-  </a>
-  <img src="https://img.shields.io/github/license/SandroMaglione/step-progress-indicator?logo=github" />
-  <img src="https://img.shields.io/badge/version-1.0.2-blue.svg" />
-  <img src="https://img.shields.io/badge/flutter-v2.8.0-blue.svg" />
-  <img src="https://img.shields.io/badge/dart-v2.15.0-blue.svg" />
-  <a href="https://github.com/SandroMaglione">
-    <img alt="GitHub: SandroMaglione" src="https://img.shields.io/github/followers/SandroMaglione?label=Follow&style=social" target="_blank" />
-  </a>
-  <a href="https://twitter.com/SandroMaglione">
-    <img alt="Twitter: SandroMaglione" src="https://img.shields.io/twitter/follow/SandroMaglione.svg?style=social" target="_blank" />
-  </a>
-</p>
+[![pub package](https://img.shields.io/pub/v/step_progress_indicator_ce.svg)](https://pub.dev/packages/step_progress_indicator_ce)
 
-<a href="https://www.buymeacoffee.com/sandromaglione">
-    <img src="https://shields.io/badge/sandromaglione-Support--me-FFDD00?logo=buy-me-a-coffee&style=for-the-badge&link=https://www.buymeacoffee.com/sandromaglione" />
-</a>
+A maintained fork of [step_progress_indicator](https://pub.dev/packages/step_progress_indicator) by Sandro Maglione, which has not been released since 2022. Same API.
+
+**Switching from step_progress_indicator:** change the dependency to `step_progress_indicator_ce: ^1.1.0` and imports to `package:step_progress_indicator_ce/step_progress_indicator.dart`.
+
+**What's fixed in this fork**
+- Right-to-left apps (Arabic, Urdu, Hebrew...): progress starts on the right and rounded edges are on the correct sides
+- `progressDirection: TextDirection.rtl` no longer puts the rounded edges on the inner steps
+- Dart 3 / current Flutter
 
 Open source Flutter package, bar indicator made of a series of selected and unselected steps.
 
@@ -38,7 +29,7 @@ Install and import the package. Then just customize its parameters.
 dependencies:
   flutter:
     sdk: flutter
-  step_progress_indicator: ^1.0.2
+  step_progress_indicator_ce: ^1.0.2
 ```
 
 ---
@@ -437,3 +428,15 @@ If you would like to support my work, why don't you buy me a coffee?
 ## License
 
 MIT License, see the [LICENSE.md](https://github.com/SandroMaglione/step-progress-indicator/blob/master/LICENSE) file for details.
+
+
+## FAQ
+
+**Is step_progress_indicator still maintained?**
+The original package has not had a release since 2022. `step_progress_indicator_ce` is a maintained fork with the same API.
+
+**step_progress_indicator RTL support?**
+`step_progress_indicator_ce` follows the app's text direction: in RTL apps progress starts on the right and the rounded edges are drawn on the outer sides.
+
+**Where do I report bugs?**
+On the [issue tracker](https://github.com/Munawer-Ali/step_progress_indicator_ce/issues).
