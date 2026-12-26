@@ -184,9 +184,10 @@ class CircularStepProgressIndicator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Print warning when arcSize greater than math.pi * 2 which causes steps to overlap
-    if (arcSize > math.pi * 2)
+    if (arcSize > math.pi * 2) {
       print(
           "WARNING (step_progress_indicator): arcSize of CircularStepProgressIndicator is greater than 360° (math.pi * 2), this will cause some steps to overlap!");
+    }
     final TextDirection textDirection = Directionality.of(context);
 
     return LayoutBuilder(
