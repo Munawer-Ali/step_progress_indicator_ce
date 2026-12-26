@@ -4,6 +4,8 @@ First release as `step_progress_indicator_ce`, a maintained fork of `step_progre
 
 - RTL support: in right-to-left apps horizontal indicators start on the right with correct rounded edges.
 - Fixed rounded edges on the wrong steps with `progressDirection: TextDirection.rtl`.
+- A full bar (`currentStep == totalSteps`, `padding: 0`) keeps its rounded end (#35).
+- With `padding: 0` and custom colors/steps, only the outer steps are rounded when `currentStep` is 0.
 - Requires Dart 3.4 / Flutter 3.22.
 
 ## [1.0.2] - 2 January 2022

@@ -9,6 +9,7 @@ A maintained fork of [step_progress_indicator](https://pub.dev/packages/step_pro
 **What's fixed in this fork**
 - Right-to-left apps (Arabic, Urdu, Hebrew...): progress starts on the right and rounded edges are on the correct sides
 - `progressDirection: TextDirection.rtl` no longer puts the rounded edges on the inner steps
+- A completed bar keeps its rounded right end with `roundedEdges` (#35), no `ClipRRect` workaround needed
 - Dart 3 / current Flutter
 
 Open source Flutter package, bar indicator made of a series of selected and unselected steps.
