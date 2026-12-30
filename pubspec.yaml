@@ -1,13 +1,14 @@
 name: step_progress_indicator_ce
 description: >-
   Maintained fork of step_progress_indicator. Step and circular progress indicators for Flutter with gradients, custom steps, rounded edges and right-to-left support.
-version: 1.1.1
+version: 1.1.2
 repository: https://github.com/Munawer-Ali/step_progress_indicator_ce
 issue_tracker: https://github.com/Munawer-Ali/step_progress_indicator_ce/issues
 topics:
   - progress
-  - indicator
+  - progress-indicator
   - stepper
+  - ui
   - widget
 
 environment:
@@ -23,3 +24,7 @@ dev_dependencies:
     sdk: flutter
 
 flutter:
+
+screenshots:
+  - description: 'Linear, custom and circular step progress indicators'
+    path: screenshots/step_progress_indicator.png
