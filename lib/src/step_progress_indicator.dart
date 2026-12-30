@@ -2,6 +2,7 @@ library step_progress_indicator;
 
 import 'dart:math';
 
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 /// (Linear) Progress indicator made of a series of steps

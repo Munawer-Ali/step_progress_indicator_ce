@@ -1,3 +1,7 @@
+## 1.1.1
+
+* Imports `package:flutter/widgets.dart` wherever Material isn't needed, so the package analyzes cleanly on Flutter 3.47+ (Material moving to `material_ui`) and still supports older Flutter versions.
+
 ## 1.1.0
 
 First release as `step_progress_indicator_ce`, a maintained fork of `step_progress_indicator` 1.0.2.
