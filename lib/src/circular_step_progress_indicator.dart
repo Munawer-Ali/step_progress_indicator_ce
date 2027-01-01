@@ -151,6 +151,15 @@ class CircularStepProgressIndicator extends StatelessWidget {
   /// Removes the extra angle caused by [StrokeCap.round] when [roundedCap] is applied
   final bool removeRoundedCapExtraAngle;
 
+  /// When set, changing [currentStep] fills or empties the steps one by one
+  /// over this duration instead of jumping to the new value.
+  ///
+  /// Defaults to null (no animation).
+  final Duration? animationDuration;
+
+  /// Curve of the [animationDuration] animation. Defaults to [Curves.easeInOut].
+  final Curve animationCurve;
+
   const CircularStepProgressIndicator({
     required this.totalSteps,
     this.child,
@@ -173,6 +182,8 @@ class CircularStepProgressIndicator extends StatelessWidget {
     this.startingAngle = 0,
     this.arcSize = math.pi * 2,
     this.removeRoundedCapExtraAngle = false,
+    this.animationDuration,
+    this.animationCurve = Curves.easeInOut,
     Key? key,
   })  : assert(totalSteps > 0,
             "Number of total steps (totalSteps) of the CircularStepProgressIndicator must be greater than 0"),
@@ -182,8 +193,41 @@ class CircularStepProgressIndicator extends StatelessWidget {
             "Padding (padding) of the CircularStepProgressIndicator must be greater or equal to 0"),
         super(key: key);
 
+  CircularStepProgressIndicator _withStep(int step) =>
+      CircularStepProgressIndicator(
+        totalSteps: totalSteps,
+        child: child,
+        height: height,
+        width: width,
+        customColor: customColor,
+        customStepSize: customStepSize,
+        selectedStepSize: selectedStepSize,
+        unselectedStepSize: unselectedStepSize,
+        roundedCap: roundedCap,
+        gradientColor: gradientColor,
+        circularDirection: circularDirection,
+        fallbackHeight: fallbackHeight,
+        fallbackWidth: fallbackWidth,
+        currentStep: step,
+        selectedColor: selectedColor,
+        unselectedColor: unselectedColor,
+        padding: padding,
+        stepSize: stepSize,
+        startingAngle: startingAngle,
+        arcSize: arcSize,
+        removeRoundedCapExtraAngle: removeRoundedCapExtraAngle,
+      );
+
   @override
   Widget build(BuildContext context) {
+    if (animationDuration != null) {
+      return TweenAnimationBuilder<double>(
+        tween: Tween<double>(end: currentStep.toDouble()),
+        duration: animationDuration!,
+        curve: animationCurve,
+        builder: (context, step, _) => _withStep(step.round()),
+      );
+    }
     // Print warning when arcSize greater than math.pi * 2 which causes steps to overlap
     if (arcSize > math.pi * 2) {
       print(

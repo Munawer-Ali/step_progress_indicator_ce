@@ -339,6 +339,19 @@ CircularStepProgressIndicator(
 
 ---
 
+## Animating progress
+
+Set `animationDuration` and the indicator moves to a new `currentStep` one step at a time instead of jumping. It works the same on `StepProgressIndicator` and `CircularStepProgressIndicator`.
+
+```dart
+StepProgressIndicator(
+  totalSteps: 10,
+  currentStep: _step, // change it with setState
+  animationDuration: const Duration(milliseconds: 600),
+  animationCurve: Curves.easeOut,
+)
+```
+
 ## StepProgressIndicator Parameters
 
 | Parameter                        | Type                 | Description                                                                                                                                                                                                                                                                               | Default                     |
@@ -367,6 +380,8 @@ CircularStepProgressIndicator(
 | crossAxisAlignment               | `CrossAxisAlignment` | Assign alignment `CrossAxisAlignment` for indicator's container.                                                                                                                                                                                                                          | `CrossAxisAlignment.center` |
 | stepMainAxisAlignment            | `MainAxisAlignment`  | Assign alignment `MainAxisAlignment` for a single step.                                                                                                                                                                                                                                   | `MainAxisAlignment.center`  |
 | stepCrossAxisAlignment           | `CrossAxisAlignment` | Assign alignment `CrossAxisAlignment` for a single step.                                                                                                                                                                                                                                  | `CrossAxisAlignment.center` |
+| animationDuration | `Duration?` | When set, changing `currentStep` fills or empties the steps one by one over this duration. | null (no animation) |
+| animationCurve | `Curve` | Curve of the `animationDuration` animation. | `Curves.easeInOut` |
 
 ---
 
@@ -395,6 +410,8 @@ CircularStepProgressIndicator(
 | arcSize                     | `double`            | Angle in radiants which represents the size of the arc used to display the indicator.                                                                                   | `math.pi * 2`                 |
 | fallbackHeight              | `double`            | Height of the indicator's container in case the parent height has no size limit i.e. `double.infinity`.                                                                 | 100.0                         |
 | fallbackWidth               | `double`            | Width of the indicator's container in case the parent width has no size limit i.e. `double.infinity`.                                                                   | 100.0                         |
+| animationDuration | `Duration?` | When set, changing `currentStep` fills or empties the steps one by one over this duration. | null (no animation) |
+| animationCurve | `Curve` | Curve of the `animationDuration` animation. | `Curves.easeInOut` |
 
 ---
 

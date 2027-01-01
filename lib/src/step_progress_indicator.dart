@@ -194,6 +194,15 @@ class StepProgressIndicator extends StatelessWidget {
   /// **NOTE**: if not provided it defaults to [CrossAxisAlignment.center]
   final CrossAxisAlignment stepCrossAxisAlignment;
 
+  /// When set, changing [currentStep] fills or empties the steps one by one
+  /// over this duration instead of jumping to the new value.
+  ///
+  /// Defaults to null (no animation).
+  final Duration? animationDuration;
+
+  /// Curve of the [animationDuration] animation. Defaults to [Curves.easeInOut].
+  final Curve animationCurve;
+
   const StepProgressIndicator({
     required this.totalSteps,
     this.customStep,
@@ -219,6 +228,8 @@ class StepProgressIndicator extends StatelessWidget {
     this.crossAxisAlignment = CrossAxisAlignment.center,
     this.stepMainAxisAlignment = MainAxisAlignment.center,
     this.stepCrossAxisAlignment = CrossAxisAlignment.center,
+    this.animationDuration,
+    this.animationCurve = Curves.easeInOut,
     Key? key,
   })  : assert(totalSteps > 0,
             "Number of total steps (totalSteps) of the StepProgressIndicator must be greater than 0"),
@@ -230,6 +241,14 @@ class StepProgressIndicator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (animationDuration != null) {
+      return TweenAnimationBuilder<double>(
+        tween: Tween<double>(end: currentStep.toDouble()),
+        duration: animationDuration!,
+        curve: animationCurve,
+        builder: (context, step, _) => _copy(currentStep: step.round()),
+      );
+    }
     // In a right-to-left app a horizontal Row is mirrored, but the rounded
     // edges were still computed for left-to-right. Lay the steps out
     // left-to-right and flip the progress direction instead, so progress
@@ -238,13 +257,21 @@ class StepProgressIndicator extends StatelessWidget {
         Directionality.maybeOf(context) == TextDirection.rtl) {
       return Directionality(
         textDirection: TextDirection.ltr,
-        child: _flippedForRtl(),
+        child: _copy(
+          progressDirection: progressDirection == TextDirection.ltr
+              ? TextDirection.rtl
+              : TextDirection.ltr,
+        ),
       );
     }
     return _buildIndicator(context);
   }
 
-  StepProgressIndicator _flippedForRtl() => StepProgressIndicator(
+  StepProgressIndicator _copy({
+    int? currentStep,
+    TextDirection? progressDirection,
+  }) =>
+      StepProgressIndicator(
         totalSteps: totalSteps,
         customStep: customStep,
         onTap: onTap,
@@ -258,11 +285,9 @@ class StepProgressIndicator extends StatelessWidget {
         unselectedGradientColor: unselectedGradientColor,
         blendMode: blendMode,
         direction: direction,
-        progressDirection: progressDirection == TextDirection.ltr
-            ? TextDirection.rtl
-            : TextDirection.ltr,
+        progressDirection: progressDirection ?? this.progressDirection,
         size: size,
-        currentStep: currentStep,
+        currentStep: currentStep ?? this.currentStep,
         selectedColor: selectedColor,
         unselectedColor: unselectedColor,
         padding: padding,
