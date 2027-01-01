@@ -4,7 +4,7 @@
 
 A maintained fork of [step_progress_indicator](https://pub.dev/packages/step_progress_indicator) by Sandro Maglione, which has not been released since 2022. Same API.
 
-**Switching from step_progress_indicator:** change the dependency to `step_progress_indicator_ce: ^1.1.2` and imports to `package:step_progress_indicator_ce/step_progress_indicator.dart`.
+**Switching from step_progress_indicator:** change the dependency to `step_progress_indicator_ce: ^1.2.0` and imports to `package:step_progress_indicator_ce/step_progress_indicator.dart`.
 
 **What's fixed in this fork**
 - Right-to-left apps (Arabic, Urdu, Hebrew...): progress starts on the right and rounded edges are on the correct sides
@@ -32,7 +32,7 @@ Install and import the package. Then just customize its parameters.
 dependencies:
   flutter:
     sdk: flutter
-  step_progress_indicator_ce: ^1.1.2
+  step_progress_indicator_ce: ^1.2.0
 ```
 
 ---

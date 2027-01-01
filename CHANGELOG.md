@@ -1,3 +1,7 @@
+## 1.2.0
+
+* `animationDuration` and `animationCurve` on `StepProgressIndicator` and `CircularStepProgressIndicator`: changing `currentStep` animates step by step (#4).
+
 ## 1.1.2
 
 * Screenshot on pub.dev and in the README, topics for pub.dev search.
