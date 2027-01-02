@@ -539,18 +539,26 @@ void main() {
       );
 
       expect(
-        (firstClipRRect.borderRadius as BorderRadius).topLeft.x == tEdgesValue &&
-            (firstClipRRect.borderRadius as BorderRadius).bottomLeft.x == tEdgesValue &&
-            (firstClipRRect.borderRadius as BorderRadius).topLeft.y == tEdgesValue &&
-            (firstClipRRect.borderRadius as BorderRadius).bottomLeft.y == tEdgesValue,
+        (firstClipRRect.borderRadius as BorderRadius).topLeft.x ==
+                tEdgesValue &&
+            (firstClipRRect.borderRadius as BorderRadius).bottomLeft.x ==
+                tEdgesValue &&
+            (firstClipRRect.borderRadius as BorderRadius).topLeft.y ==
+                tEdgesValue &&
+            (firstClipRRect.borderRadius as BorderRadius).bottomLeft.y ==
+                tEdgesValue,
         true,
       );
 
       expect(
-        (lastClipRRect.borderRadius as BorderRadius).topRight.x == tEdgesValue &&
-            (lastClipRRect.borderRadius as BorderRadius).bottomRight.x == tEdgesValue &&
-            (lastClipRRect.borderRadius as BorderRadius).topRight.y == tEdgesValue &&
-            (lastClipRRect.borderRadius as BorderRadius).bottomRight.y == tEdgesValue,
+        (lastClipRRect.borderRadius as BorderRadius).topRight.x ==
+                tEdgesValue &&
+            (lastClipRRect.borderRadius as BorderRadius).bottomRight.x ==
+                tEdgesValue &&
+            (lastClipRRect.borderRadius as BorderRadius).topRight.y ==
+                tEdgesValue &&
+            (lastClipRRect.borderRadius as BorderRadius).bottomRight.y ==
+                tEdgesValue,
         true,
       );
     });
@@ -574,14 +582,22 @@ void main() {
       );
 
       expect(
-        (firstClipRRect.borderRadius as BorderRadius).topLeft.x == tEdgesValue &&
-            (firstClipRRect.borderRadius as BorderRadius).bottomLeft.x == tEdgesValue &&
-            (firstClipRRect.borderRadius as BorderRadius).topLeft.y == tEdgesValue &&
-            (firstClipRRect.borderRadius as BorderRadius).bottomLeft.y == tEdgesValue &&
-            (firstClipRRect.borderRadius as BorderRadius).topRight.x == tEdgesValue &&
-            (firstClipRRect.borderRadius as BorderRadius).bottomRight.x == tEdgesValue &&
-            (firstClipRRect.borderRadius as BorderRadius).topRight.y == tEdgesValue &&
-            (firstClipRRect.borderRadius as BorderRadius).bottomRight.y == tEdgesValue,
+        (firstClipRRect.borderRadius as BorderRadius).topLeft.x ==
+                tEdgesValue &&
+            (firstClipRRect.borderRadius as BorderRadius).bottomLeft.x ==
+                tEdgesValue &&
+            (firstClipRRect.borderRadius as BorderRadius).topLeft.y ==
+                tEdgesValue &&
+            (firstClipRRect.borderRadius as BorderRadius).bottomLeft.y ==
+                tEdgesValue &&
+            (firstClipRRect.borderRadius as BorderRadius).topRight.x ==
+                tEdgesValue &&
+            (firstClipRRect.borderRadius as BorderRadius).bottomRight.x ==
+                tEdgesValue &&
+            (firstClipRRect.borderRadius as BorderRadius).topRight.y ==
+                tEdgesValue &&
+            (firstClipRRect.borderRadius as BorderRadius).bottomRight.y ==
+                tEdgesValue,
         true,
       );
     });
